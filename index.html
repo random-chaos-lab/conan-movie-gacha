@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>架空の劇場版コナンタイトルガチャ</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(145deg,#080d20,#172b52,#090e1e);
+ color:white;font-family:system-ui,sans-serif;
+ display:flex;align-items:center;justify-content:center;
+ padding:22px;
+}
+main{
+ width:100%;max-width:480px;text-align:center;
+ background:#ffffff0c;border:1px solid #ffffff30;
+ border-radius:22px;padding:32px 18px;
+ box-shadow:0 15px 50px #0008;
+}
+small{color:#b9c9e9}
+h1{font-size:19px;letter-spacing:2px;margin:12px 0 32px}
+.ruby{color:#f6ce68;font-size:14px;min-height:22px}
+h2{font-size:clamp(23px,7vw,34px);margin:8px 0 30px;line-height:1.5}
+.line{height:1px;background:#ffffff35;margin:22px 0}
+.label{font-size:13px;color:#b9c9e9}
+.money{font-size:45px;font-weight:900;color:#ffd66d;margin:8px 0}
+.money span{font-size:19px}
+.rank{font-size:24px;font-weight:800;margin:14px 0 8px}
+.comment{color:#d4def0;font-size:14px;min-height:42px}
+button{
+ width:100%;border:0;border-radius:14px;
+ padding:18px;background:#f6ca55;color:#18213a;
+ font-size:18px;font-weight:900;cursor:pointer;
+ margin-top:18px;
+}
+button:active{transform:scale(.98)}
+footer{font-size:11px;color:#a8b5d0;margin-top:25px;line-height:1.8}
+</style>
+</head>
+<body>
+<main>
+<small>非公式・架空映画タイトル生成</small>
+<h1>劇場版 名探偵コナン</h1>
+<div class="ruby" id="ruby"></div>
+<h2 id="title"></h2>
+<div class="line"></div>
+<div class="label">全世界興行収入（架空）</div>
+<div class="money" id="money"></div>
+<div class="label">興行成績</div>
+<div class="rank" id="rank"></div>
+<div class="comment" id="comment"></div>
+<button onclick="generate()">🎬 新作映画を公開する</button>
+<footer>
+本サイトは非公式のジョーク企画です。<br>
+表示される映画・興行収入・評価はすべて架空です。
+</footer>
+</main>
+<script>
+const first=[
+["漆黒","ブラック"],["沈黙","サイレント"],
+["深紅","クリムゾン"],["絶望","ディスペア"],
+["禁断","フォービドゥン"],["黄昏","トワイライト"],
+["純白","ホワイト"],["迷宮","ラビリンス"],
+["終焉","エンド"],["幻影","ファントム"],
+["裏切り","トリーズン"],["真夜中","ミッドナイト"],
+["運命","デスティニー"],["最後","ラスト"],
+["伝説","レジェンド"],["暗黒","ダーク"],
+["秘密","シークレット"],["孤独","ロンリー"],
+["灼熱","バーニング"],["永遠","エターナル"]
+];
+const second=[
+["確定申告","タックス・リターン"],
+["冷蔵庫","フリーザー"],
+["二度寝","セカンド・スリープ"],
+["有給休暇","ホリデー"],
+["たこ焼き","オクトパス・ボール"],
+["町内会","コミュニティ"],
+["残業代","オーバータイム"],
+["健康診断","メディカル・チェック"],
+["回覧板","サーキュラー"],
+["電子レンジ","マイクロウェーブ"],
+["給食当番","ランチ・デューティー"],
+["年金手帳","ペンション・ブック"],
+["ゴミ出し","トラッシュ・ミッション"],
+["寝坊","オーバースリープ"],
+["満員電車","ラッシュアワー"],
+["洗濯物","ランドリー"],
+["ポイントカード","ポイント・カード"],
+["親戚の集まり","ファミリー・ミーティング"],
+["駐車違反","パーキング・バイオレーション"],
+["賞味期限","エクスパイア"]
+];
+function pick(a){
+ return a[Math.floor(Math.random()*a.length)];
+}
+function generate(){
+ const a=pick(first),b=pick(second);
+ const title=a[0]+"の"+b[0];
+ const ruby=a[1]+"・"+b[1];
+ let money;
+ if(Math.random()<0.001){
+  money=10000+Math.random()*9000;
+ }else{
+  money=Math.random()*250;
+ }
+ money=Math.round(money*10)/10;
+ let rank,comment;
+ if(money<10){
+  rank="歴史的大爆死";
+  comment="映画史に残る大惨事。";
+ }else if(money<50){
+  rank="惜しくも不発";
+  comment="次回作での巻き返しに期待。";
+ }else if(money<100){
+  rank="大ヒット";
+  comment="全国の劇場が大いに盛り上がった。";
+ }else if(money<200){
+  rank="社会現象";
+  comment="日本中が熱狂した超大作！";
+ }else{
+  rank="日本映画史に残る怪物";
+  comment="もはや誰にも止められない！";
+ }
+ document.getElementById("title").textContent=title;
+ document.getElementById("ruby").textContent=ruby;
+ document.getElementById("money").innerHTML=
+  money.toLocaleString("ja-JP",{minimumFractionDigits:1,maximumFractionDigits:1})+"<span> 億円</span>";
+ document.getElementById("rank").textContent=rank;
+ document.getElementById("comment").textContent=comment;
+}
+generate();
+</script>
+</body>
+</html>
